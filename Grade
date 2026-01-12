@@ -1,0 +1,38 @@
+std = [] #list
+total = 0
+
+def grade(score):
+  if score >= 80:
+    return "A"
+  elif score >= 70:
+    return "B"
+  elif score >= 60:
+    return "C"
+  elif score >= 50:
+    return "D"
+  else:
+    return "F"
+
+n = int(input("จำนวนนักเรียน: "))
+
+for i in range(n):
+  name = input("ชื่อนักเรียน: ")
+  score = float(input("คะแนน: "))
+  std.append({"name": name, "score": score})
+
+for s in std:
+  total = total + s["score"] #total += s["score"]
+
+mean = total/n #mean = total/len(std)
+
+print("คะแนนเฉลี่ย: ", mean)
+
+print("\nสรุปคะแนน")
+for s in std:
+  g = grade(s["score"])
+  print(s["name"], s["score"] , "grade" , g)
+
+with open("result.txt","w",encoding="utf-8") as f:
+  for s in std:
+    f.write(f"{s["name"]} {s["score"]} {grade(s["score"])}\n")
+print("บันทึกไฟล์สำเร็จ")
